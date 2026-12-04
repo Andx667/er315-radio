@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="er315">
+    <Package name="common">
+        <Key ID="STR_er315_common_Batteries">
+            <English>Batteries</English>
+            <German>Akkus</German>
+        </Key>
+        <Key ID="STR_er315_common_BatteriesCategory">
+            <English>Batteries</English>
+            <German>Akkus</German>
+        </Key>
+        <Key ID="STR_er315_common_Batteries_Description">
+            <English>Radios run on batteries that drain while switched on, faster while transmitting. An empty radio switches off until its battery is swapped (in the radio window, or ACE3 self interaction &gt; Radios).</English>
+            <German>Funkgeräte laufen mit Akkus, die sich im eingeschalteten Zustand entladen, beim Senden schneller. Ein leeres Funkgerät schaltet sich ab, bis sein Akku getauscht wird (im Fenster des Funkgeräts oder über ACE3-Selbstinteraktion &gt; Funkgeräte).</German>
+        </Key>
+        <Key ID="STR_er315_common_BatteryEmpty">
+            <English>%1 battery empty</English>
+            <German>%1: Akku leer</German>
+        </Key>
+        <Key ID="STR_er315_common_BatteryLife">
+            <English>%1 battery life (hours)</English>
+            <German>%1 Akkulaufzeit (Stunden)</German>
+        </Key>
+        <Key ID="STR_er315_common_BatteryLife_Description">
+            <English>How long a full battery lasts in a radio that is switched on and only receiving. The default is about the real radio's.</English>
+            <German>Wie lange ein voller Akku in einem eingeschalteten Funkgerät hält, das nur empfängt. Der Standardwert entspricht etwa dem des echten Geräts.</German>
+        </Key>
+        <Key ID="STR_er315_common_ChannelDescription">
+            <English>Channel %1</English>
+            <German>Kanal %1</German>
+        </Key>
+        <Key ID="STR_er315_common_InsertBattery">
+            <English>Insert battery (%1%2)</English>
+            <German>Akku einsetzen (%1%2)</German>
+        </Key>
+        <Key ID="STR_er315_common_NoSpareBattery">
+            <English>No spare battery</English>
+            <German>Kein Ersatzakku</German>
+        </Key>
+        <Key ID="STR_er315_common_Off">
+            <English>Off</English>
+            <German>Aus</German>
+        </Key>
+        <Key ID="STR_er315_common_On">
+            <English>On</English>
+            <German>Ein</German>
+        </Key>
+        <Key ID="STR_er315_common_Power">
+            <English>Power</English>
+            <German>Ein/Aus</German>
+        </Key>
+        <Key ID="STR_er315_common_RackChargeTime">
+            <English>Charge time in a vehicle rack (hours)</English>
+            <German>Ladezeit in einer Fahrzeug-Funkanlage (Stunden)</German>
+        </Key>
+        <Key ID="STR_er315_common_RackChargeTime_Description">
+            <English>How long a vehicle rack takes to charge the empty battery of a mounted radio to full, with or without the engine running. 0: racks don't charge batteries.</English>
+            <German>Wie lange eine Fahrzeug-Funkanlage braucht, um den leeren Akku eines eingebauten Funkgeräts voll zu laden, mit oder ohne laufenden Motor. 0: Anlagen laden keine Akkus.</German>
+        </Key>
+        <Key ID="STR_er315_common_ReceiveOnly">
+            <English>Receive only</English>
+            <German>Nur Empfang</German>
+        </Key>
+        <Key ID="STR_er315_common_RemoveBattery">
+            <English>Remove battery (%1%2)</English>
+            <German>Akku entnehmen (%1%2)</German>
+        </Key>
+        <Key ID="STR_er315_common_SettingsCategory">
+            <English>ER-315 Radio</English>
+            <German>ER-315 Radio</German>
+        </Key>
+        <Key ID="STR_er315_common_Squelch">
+            <English>Squelch</English>
+            <German>Rauschsperre</German>
+        </Key>
+        <Key ID="STR_er315_common_SquelchTone">
+            <English>150 Hz tone</English>
+            <German>150-Hz-Ton</German>
+        </Key>
+        <Key ID="STR_er315_common_SwapBattery">
+            <English>Swap to battery (%1%2)</English>
+            <German>Tauschen gegen Akku (%1%2)</German>
+        </Key>
+    </Package>
+</Project>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="er315">
+    <Package name="radio">
+        <Key ID="STR_er315_radio_Battery_DescriptionShort">
+            <English>Battery for the ER-315</English>
+            <German>Akku für das ER-315</German>
+        </Key>
+        <Key ID="STR_er315_radio_Battery_DisplayName">
+            <English>ER-315 Battery</English>
+            <German>ER-315-Akku</German>
+        </Key>
+        <Key ID="STR_er315_radio_DescriptionShort">
+            <English>VHF manpack radio</English>
+            <German>VHF-Tornisterfunkgerät</German>
+        </Key>
+        <Key ID="STR_er315_radio_DisplayName">
+            <English>ER-315</English>
+            <German>ER-315</German>
+        </Key>
+        <Key ID="STR_er315_radio_Rack_DisplayName">
+            <English>ER-315 Vehicle Rack</English>
+            <German>ER-315-Fahrzeugeinbau</German>
+        </Key>
+    </Package>
+</Project>
