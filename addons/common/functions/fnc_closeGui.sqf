@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioId"];
+params [["_radioId", "", [""]]];
 
 [_radioId, false] call acre_sys_radio_fnc_setRadioOpenState;
 GVAR(currentRadioId) = "";

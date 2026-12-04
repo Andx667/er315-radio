@@ -16,7 +16,7 @@
  * Public: No
  */
 
-params ["_event"];
+params [["_event", "", [""]]];
 
 if (_event == "key") exitWith {false};
 

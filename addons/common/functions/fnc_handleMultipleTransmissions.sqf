@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioId", "", "_eventData"];
+params [["_radioId", "", [""]], "", "_eventData"];
 
 if !([_radioId] call acre_sys_radio_fnc_canUnitReceive) exitWith {[]};
 if ([_radioId, "PTTDown", false] call acre_sys_data_fnc_getScratchData && {!acre_sys_core_fullDuplex}) exitWith {[]};
@@ -30,7 +30,8 @@ if (isNil "_rx") exitWith {[]};
 private _rxEncrypted = _rx getVariable ["encryption", 0];
 private _rxTone = _rx getVariable ["CTCSSRx", 0];
 
-// [signal strength 0-1, transmission] of every compatible transmission
+// [signal strength 0-1, index in _eventData] of every compatible transmission. The index, not
+// the transmission, so equal strengths don't make sort compare the units in it.
 private _candidates = [];
 {
     _x params ["", "_txId", "_signal"];
@@ -40,7 +41,7 @@ private _candidates = [];
     if ((_tx getVariable ["encryption", 0]) != _rxEncrypted) then {continue};
     if (_rxEncrypted == 1 && {(_tx getVariable ["TEK", ""]) != (_rx getVariable ["TEK", ""])}) then {continue};
     if (_rxTone != 0 && {(_tx getVariable ["CTCSSTx", 0]) != _rxTone}) then {continue};
-    _candidates pushBack [_signal select 0, _x];
+    _candidates pushBack [_signal select 0, _forEachIndex];
 } forEach _eventData;
 
 if (_candidates isEqualTo []) exitWith {
@@ -49,7 +50,8 @@ if (_candidates isEqualTo []) exitWith {
 };
 
 _candidates sort false;
-(_candidates select 0) params ["_strength", "_best"];
+(_candidates select 0) params ["_strength", "_index"];
+private _best = _eventData select _index;
 _best params ["_unit", "_txId", "_signal"];
 _signal params ["", "_dbm"];
 

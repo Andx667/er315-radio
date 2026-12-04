@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioId"];
+params [["_radioId", "", [""]]];
 
 private _object = [_radioId] call acre_sys_radio_fnc_getRadioObject;
 if (_object isKindOf "CAManBase") exitWith {

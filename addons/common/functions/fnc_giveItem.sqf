@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_unit", "_item", ["_count", -1]];
+params [["_unit", objNull, [objNull]], ["_item", "", [""]], ["_count", -1, [0]]];
 
 if (_unit canAdd _item) exitWith {
     if (_count < 0) then {

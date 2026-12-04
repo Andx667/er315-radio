@@ -19,7 +19,7 @@
  * Public: No
  */
 
-params ["_radioId", "", "_eventData", "_radioData"];
+params [["_radioId", "", [""]], "", "_eventData", "_radioData"];
 
 // The battery drains only while on: store its charge up to now. ACRE2 runs this event on every
 // machine, so this writes the radio data directly instead of sending another event.

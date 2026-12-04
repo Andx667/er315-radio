@@ -15,7 +15,7 @@
  * Public: No
  */
 
-params ["_radioId"];
+params [["_radioId", "", [""]]];
 
 private _config = [_radioId] call FUNC(getRadioConfig);
 3600 * (missionNamespace getVariable [format [QGVAR(batteryLife_%1), configName _config], getNumber (_config >> "er315_batteryLife")])

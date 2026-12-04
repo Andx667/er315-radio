@@ -20,7 +20,7 @@
  * Public: No
  */
 
-params ["_action", "_digit"];
+params [["_action", "", [""]], ["_digit", "", [""]]];
 
 GVAR(menuMessage) = "";
 if (_action != "" && {_digit != ""} && {GVAR(menuInput) == ""}) then {_digit = ""};

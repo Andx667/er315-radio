@@ -18,6 +18,6 @@
  * Public: No
  */
 
-params ["_radioId", "", "_eventData"];
+params [["_radioId", "", [""]], "", "_eventData"];
 
 [_radioId, "setState", ["ACRE_INTERNAL_RADIOSPATIALIZATION", _eventData]] call acre_sys_data_fnc_dataEvent;

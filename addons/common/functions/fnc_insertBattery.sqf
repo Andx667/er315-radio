@@ -17,7 +17,7 @@
  * Public: No
  */
 
-params ["_radioId", "_unit", "_count"];
+params [["_radioId", "", [""]], ["_unit", objNull, [objNull]], ["_count", 0, [0]]];
 
 private _battery = getText (([_radioId] call FUNC(getRadioConfig)) >> "er315_battery");
 // Remove exactly that battery: the engine removes a magazine with a given round count when

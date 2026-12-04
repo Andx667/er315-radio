@@ -21,7 +21,7 @@
  * Public: No
  */
 
-params ["_area", "_button", "_mouseX", "_mouseY"];
+params [["_area", controlNull, [controlNull]], ["_button", 0, [0]], ["_mouseX", 0, [0]], ["_mouseY", 0, [0]]];
 
 if (_button != 0) exitWith {};
 

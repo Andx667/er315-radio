@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioId", "", "_eventData", "_radioData"];
+params [["_radioId", "", [""]], "", "_eventData", "_radioData"];
 _eventData params ["_baseName", "_preset"];
 
 private _presetData = [_baseName, _preset] call acre_sys_data_fnc_getPresetData;

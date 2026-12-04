@@ -19,7 +19,7 @@
  * Public: No
  */
 
-params ["_rackId", "", "_radioId", "", ["_remote", false]];
+params [["_rackId", "", [""]], "", ["_radioId", "", [""]], "", ["_remote", false, [false]]];
 
 [_rackId, RACK_CONNECTOR_RADIO, _radioId, RADIO_CONNECTOR_RACK, call acre_main_fnc_fastHashCreate, false] call acre_sys_components_fnc_attachComplexComponent;
 
@@ -31,7 +31,10 @@ private _power = getNumber (([_rackId] call FUNC(getRadioConfig)) >> "er315_radi
 private _radioOn = [_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent;
 private _boot = !_remote && {!isNil "_radioOn"} && {_radioOn > 0}
     && {([_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent) == 0};
-// A racked radio runs on vehicle power: store the battery charge up to now
-[_radioId] call FUNC(updateBattery);
-[_radioId, "setState", ["rackPower", _power]] call acre_sys_data_fnc_dataEvent;
+// A racked radio runs on vehicle power: store the battery charge up to now. Radio states are
+// synced, so only the machine where the radio was mounted sets them.
+if (!_remote) then {
+    [_radioId] call FUNC(updateBattery);
+    [_radioId, "setState", ["rackPower", _power]] call acre_sys_data_fnc_dataEvent;
+};
 if (_boot) then {[_radioId] call FUNC(startBoot)};

@@ -19,7 +19,7 @@
  * Public: No
  */
 
-params ["_event", ["_action", ""]];
+params [["_event", "", [""]], ["_action", "", [""]]];
 
 private _radioId = GVAR(currentRadioId);
 private _speaker = [_radioId, "getState", "speaker"] call acre_sys_data_fnc_dataEvent;

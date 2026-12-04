@@ -17,7 +17,7 @@
  * Public: No
  */
 
-params ["_rackId", "", "_radioId"];
+params [["_rackId", "", [""]], "", ["_radioId", "", [""]]];
 
 if (([_rackId] call acre_sys_rack_fnc_getMountedRadio) != "") exitWith {false};
 

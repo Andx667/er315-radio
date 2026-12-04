@@ -16,7 +16,7 @@
  * Public: No
  */
 
-params ["_radioId"];
+params [["_radioId", "", [""]]];
 
 private _charge = [_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc_dataEvent;
 private _battery = getText (([_radioId] call EFUNC(common,getRadioConfig)) >> "er315_battery");

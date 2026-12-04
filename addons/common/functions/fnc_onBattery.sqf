@@ -21,7 +21,7 @@
  * Public: No
  */
 
-params ["", "_button"];
+params ["", ["_button", 0, [0]]];
 
 private _radioId = GVAR(currentRadioId);
 if (_button != 0 || {!GVAR(batteries)} || {GVAR(batteryAnimating)} || {!(_radioId in ([player] call FUNC(getCarriedRadios)))}) exitWith {};

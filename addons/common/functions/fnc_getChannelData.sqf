@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioId", "", "_eventData", "_radioData"];
+params [["_radioId", "", [""]], "", "_eventData", "_radioData"];
 
 private _channel = (_radioData getVariable ["channels", []]) param [_eventData];
 [_radioId, _radioData, _eventData, _channel] call FUNC(applyChannelSettings)
