@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioId", "", "_eventData"];
+params [["_radioId", "", [""]], "", "_eventData"];
 _eventData params ["_txId"];
 
 private _transmissions = ([_radioId, "transmissions", []] call acre_sys_data_fnc_getScratchData) - [_txId];

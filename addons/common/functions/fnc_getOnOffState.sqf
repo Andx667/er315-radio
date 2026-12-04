@@ -21,7 +21,7 @@
  * Public: No
  */
 
-params ["_radioId", "", "", "_radioData"];
+params [["_radioId", "", [""]], "", "", "_radioData"];
 
 private _on = _radioData getVariable ["radioOn", 0];
 if (_on == RADIO_BOOTING && {CBA_missionTime - (_radioData getVariable ["bootStart", 0]) >= BOOT_TIME}) then {_on = 1};

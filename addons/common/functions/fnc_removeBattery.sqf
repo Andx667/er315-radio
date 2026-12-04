@@ -16,7 +16,7 @@
  * Public: No
  */
 
-params ["_radioId", "_unit"];
+params [["_radioId", "", [""]], ["_unit", objNull, [objNull]]];
 
 private _charge = [_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc_dataEvent;
 if (isNil "_charge" || {_charge < 0}) exitWith {false};

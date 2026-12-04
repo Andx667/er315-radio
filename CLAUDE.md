@@ -62,7 +62,7 @@ Follow the ACE3 coding guidelines: <https://ace3.acemod.org/wiki/development/cod
 - Macros (`GVAR`, `QGVAR`, `EGVAR`, `FUNC`, `EFUNC`, `QPATHTOF`) instead of hardcoded prefixed strings.
 - Every function has the ACE header (`Author`, description, `Arguments`, `Return Value`, `Example`, `Public`).
 - Typed `params` with defaults; `private` for every local; 4 spaces, no tabs.
-- User-facing text only via `stringtable.xml`.
+- User-facing text only via `stringtable.xml`. Exception: the radio's LCD texts (`ERR BAND`, `HSET`, page titles) copy the real radio's display and stay untranslated.
 - Guard clauses with `exitWith` — inside `if/then` it only exits that block.
 - CBA log macros instead of `diag_log`; no RPT spam in normal operation.
 

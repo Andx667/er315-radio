@@ -22,7 +22,7 @@
  * Public: No
  */
 
-params ["_radioId", "_code", ["_args", []]];
+params [["_radioId", "", [""]], ["_code", {}, [{}]], ["_args", [], [[]]]];
 
 private _dialog = getText (([_radioId] call FUNC(getRadioConfig)) >> "er315_dialog");
 private _frames = getNumber (configFile >> _dialog >> "er315_batteryFrames");

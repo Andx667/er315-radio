@@ -19,7 +19,7 @@
  * Public: No
  */
 
-params ["_radioId", "_radioData"];
+params [["_radioId", "", [""]], "_radioData"];
 
 (_radioData getVariable ["battery", ["", 0, 0]]) params ["_battery", "_charge", "_time"];
 if (_battery == "") exitWith {-1};

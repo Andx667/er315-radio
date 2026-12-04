@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioId", "", "", "_radioData"];
+params [["_radioId", "", [""]], "", "", "_radioData"];
 
 private _index = _radioData getVariable ["currentChannel", 0];
 private _channel = (_radioData getVariable ["channels", []]) param [_index];

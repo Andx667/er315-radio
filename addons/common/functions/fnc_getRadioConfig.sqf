@@ -16,7 +16,7 @@
  * Public: No
  */
 
-params ["_radioId"];
+params [["_radioId", "", [""]]];
 
 GVAR(radioConfigs) getOrDefaultCall [_radioId, {
     private _class = configFile >> "CfgWeapons" >> _radioId;

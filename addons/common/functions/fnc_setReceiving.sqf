@@ -16,7 +16,7 @@
  * Public: No
  */
 
-params ["_radioId", "_receiving"];
+params [["_radioId", "", [""]], ["_receiving", false, [false]]];
 
 if ([_radioId, "receiving", false] call acre_sys_data_fnc_getScratchData isEqualTo _receiving) exitWith {};
 [_radioId, "receiving", _receiving] call acre_sys_data_fnc_setScratchData;

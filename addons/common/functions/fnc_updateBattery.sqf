@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioId", ["_extra", 0]];
+params [["_radioId", "", [""]], ["_extra", 0, [0]]];
 
 if (!GVAR(batteries)) exitWith {};
 

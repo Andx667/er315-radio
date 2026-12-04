@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioId"];
+params [["_radioId", "", [""]]];
 
 if !([_radioId] call acre_sys_radio_fnc_canUnitTransmit) exitWith {false};
 

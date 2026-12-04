@@ -19,7 +19,7 @@
  * Public: No
  */
 
-params ["_radioId", "", "_eventData", "_radioData"];
+params [["_radioId", "", [""]], "", "_eventData", "_radioData"];
 
 if (_eventData == "batteryCharge") exitWith {[_radioId, _radioData] call FUNC(getBatteryCharge)};
 _radioData getVariable _eventData

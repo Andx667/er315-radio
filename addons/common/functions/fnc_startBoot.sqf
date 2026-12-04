@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioId"];
+params [["_radioId", "", [""]]];
 
 [_radioId, "setOnOffState", RADIO_BOOTING] call acre_sys_data_fnc_dataEvent;
 private _bootStart = [_radioId, "getState", "bootStart"] call acre_sys_data_fnc_dataEvent;

@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioId"];
+params [["_radioId", "", [""]]];
 
 // Channel name set by the mission (see registerPresets), else "Channel <n>"
 private _channelData = [_radioId, "getCurrentChannelData"] call acre_sys_data_fnc_dataEvent;

@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioId"];
+params [["_radioId", "", [""]]];
 
 private _volume = [_radioId, "getVolume"] call acre_sys_data_fnc_dataEvent;
 [_radioId, "Acre_GenericClickOff", [0, 0, 0], [0, 1, 0], _volume] call acre_sys_radio_fnc_playRadioSound;

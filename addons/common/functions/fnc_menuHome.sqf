@@ -21,7 +21,7 @@
  * Public: No
  */
 
-params ["_event", ["_action", ""], ["_digit", ""]];
+params [["_event", "", [""]], ["_action", "", [""]], ["_digit", "", [""]]];
 
 private _radioId = GVAR(currentRadioId);
 

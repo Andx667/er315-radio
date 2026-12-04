@@ -18,7 +18,7 @@
  * Public: No
  */
 
-params ["_radioClass", "_power"];
+params [["_radioClass", "", [""]], ["_power", 0, [0]]];
 
 {
     private _presetIndex = _forEachIndex;

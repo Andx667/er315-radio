@@ -78,7 +78,7 @@ A battery button (`IDC_BATTERY`) calls `fnc_onBattery`; the dialog's `er315_batt
 
 - The rack `ACRE_ER315_RACK` is a `CfgAcreComponents` class inheriting `er315_common_rackBase` plus a `CfgVehicles` class of the same name (base `ACRE_BaseRack`) with `ER315_RADIO_IDS`. It sets `connectors[]` (`{"Antenna", ...}`, `{"Radio", CONNECTOR_ER315_RACK}` at index 1), a default antenna and a `er315_radios` class with one class per radio it takes (named after the radio) holding its `transmitPower` in the rack.
 - The radio has a `{"Vehicle", CONNECTOR_ER315_RACK}` connector at index 2. `CONNECTOR_ER315_RACK` (102; M3TR Radio Suite uses 100, Russian Radio Suite 101) is our own type: ACRE2 only connects equal types, so our radio and other racks never mix.
-- State, initialisation and antenna handling are ACRE2's rack functions, wired in `er315_common_rackBase` like ACRE2's VRC racks. `fnc_rackMountableRadio`, `fnc_rackMountRadio` and `fnc_rackUnmountRadio` are ours: mounting connects the rack's radio connector to the radio (so it transmits through the rack's antenna) and sets the radio's synced `rackPower` state (50 W, the real vehicle amplifier's); unmounting clears it.
+- State, initialisation and antenna handling are ACRE2's rack functions, wired in `er315_common_rackBase` like ACRE2's VRC racks. `fnc_rackMountableRadio`, `fnc_rackMountRadio` and `fnc_rackUnmountRadio` are ours: mounting connects the rack's radio connector to the radio (so it transmits through the rack's antenna) and sets the radio's synced `rackPower` state (50 W, the real vehicle amplifier's); unmounting clears it. ACRE2 runs both events on every machine, but the radio states are synced, so only the machine where it happened stores the battery charge and sets `rackPower`.
 - No rack is added to any vehicle by default; vehicle configs (`AcreRacks`) and missions (`acre_api_fnc_addRackToVehicle`) add them. ACRE2's rack interaction needs ACE3's interaction menu; that's ACRE2's requirement, our code doesn't use ACE.
 
 ### ACRE2 internals used
@@ -92,6 +92,8 @@ ACRE2 has no public API for implementing radios; its own guide ("Creating New Ra
 - Settings `acre_sys_core_defaultRadioVolume`, `fullDuplex`, `interference`
 
 The code is our own implementation of that interface. ACRE2 and this mod are both GPL-3.0; code adapted from ACRE2 keeps its original author in the function header.
+
+One CBA internal is used the same way: `fnc_openGui` calls `CBA_events_fnc_initDisplayCurator` on the radio window so CBA keybinds (PTT) keep working while it is open. CBA has no public function for that; ACRE2's radios and ACE3's progress bar call the same one. Check it when updating CBA.
 
 ### Batteries
 

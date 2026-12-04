@@ -25,7 +25,7 @@
  * Public: No
  */
 
-params ["_radioId", "_radioData", "_index", "_channel"];
+params [["_radioId", "", [""]], "_radioData", ["_index", 0, [0]], "_channel"];
 
 if (isNil "_channel") exitWith {nil};
 private _frequency = ((_radioData getVariable ["frequencies", []]) select {_x select 0 == _index}) param [0, [0, 0]] select 1;

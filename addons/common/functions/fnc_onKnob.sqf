@@ -20,7 +20,7 @@
  * Public: No
  */
 
-params ["_knob", "_button"];
+params [["_knob", "", [""]], ["_button", 0, [0]]];
 
 private _step = [1, -1] select (_button == 1);
 private _radioId = GVAR(currentRadioId);
