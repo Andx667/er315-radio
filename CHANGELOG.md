@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-05
+
 ### Added
 
 * Radio - Add the ER-315 as an ACRE2 manpack radio, with a radio window, menus, receive-only mode, squelch tone and optional batteries by Andx
