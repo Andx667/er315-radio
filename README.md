@@ -8,6 +8,9 @@
     <a href="https://github.com/Andx667/er315-radio/issues">
         <img src="https://img.shields.io/github/issues-raw/Andx667/er315-radio.svg?style=flat-square&label=Issues" alt="ER-315 Radio Issues">
     </a>
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3850849925">
+        <img src="https://img.shields.io/steam/downloads/3850849925.svg?style=flat-square&label=Downloads" alt="ER-315 Radio Downloads">
+    </a>
     <a href="https://github.com/Andx667/er315-radio/blob/main/LICENSE">
         <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="ER-315 Radio License">
     </a>
@@ -23,6 +26,7 @@ __ER-315 Radio__ (ER315) adds the ER-315, a French military VHF radio, to ACRE2 
 The project is entirely __open-source__ and any contributions are welcome.
 
 Documentation: <https://andx667.github.io/er315-radio/>
+Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3850849925>
 Discord: <https://discord.gg/ag4v6kxYAa>
 
 ## Features
