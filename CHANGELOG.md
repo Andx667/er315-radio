@@ -15,7 +15,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ### Fixed
 
-* Common - Fix the vehicle rack not having the vehicle antenna: ACRE2 never attached it, so a mounted radio used its own whip by Andx
+* Common - Fix the vehicle rack not having the vehicle antenna: ACRE2 never attached it, so a mounted radio used its own whip (#5) by Andx
 
 ## [1.0.0] - 2026-12-05
 
