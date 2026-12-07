@@ -25,10 +25,10 @@ __ER-315 Radio__ (ER315) adds the ER-315, a French military VHF radio, to ACRE2 
 
 The project is entirely __open-source__ and any contributions are welcome.
 
-Website: <https://radio.andx.eu>
-Documentation: <https://andx667.github.io/er315-radio/>
-Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3850849925>
-Discord: <https://discord.gg/ag4v6kxYAa>
+Radio Matrix: <https://radio.andx.eu>  
+Documentation: <https://andx667.github.io/er315-radio/>  
+Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3850849925>  
+Discord: <https://discord.gg/ag4v6kxYAa>  
 
 ## Features
 
