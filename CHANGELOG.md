@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-07
+
 ### Fixed
 
 * Common - Fix the vehicle rack not having the vehicle antenna: ACRE2 never attached it, so a mounted radio used its own whip (#5) by Andx
