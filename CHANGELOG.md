@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-12
+
 ### Added
 
 * TRC532 - Add the TRC 532-4, a French VHF handheld tuned with frequency knobs, with its battery (#9) by Andx
