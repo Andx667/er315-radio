@@ -29,9 +29,25 @@
             <English>Channel %1</English>
             <German>Kanal %1</German>
         </Key>
+        <Key ID="STR_er315_common_Headset">
+            <English>Headset</English>
+            <German>Headset</German>
+        </Key>
+        <Key ID="STR_er315_common_HighPower">
+            <English>High power</English>
+            <German>Hohe Leistung</German>
+        </Key>
         <Key ID="STR_er315_common_InsertBattery">
             <English>Insert battery (%1%2)</English>
             <German>Akku einsetzen (%1%2)</German>
+        </Key>
+        <Key ID="STR_er315_common_Loudspeaker">
+            <English>Loudspeaker</English>
+            <German>Lautsprecher</German>
+        </Key>
+        <Key ID="STR_er315_common_LowPower">
+            <English>Low power</English>
+            <German>Niedrige Leistung</German>
         </Key>
         <Key ID="STR_er315_common_NoSpareBattery">
             <English>No spare battery</English>

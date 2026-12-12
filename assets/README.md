@@ -1,23 +1,24 @@
 # Source assets
 
-Blender sources for the ER-315 and its battery. These files are not packed into the mod; `tools/build_models.py` builds the P3Ds, PAAs and rvmats in `addons/<component>/data/` from them (see the script's docstring and M3TR Radio Suite's `assets/README.md`, whose pipeline this is).
+Blender sources for the radios and their batteries. These files are not packed into the mod; `tools/build_models.py` builds the P3Ds, PAAs and rvmats in `addons/<component>/data/` from them (see the script's docstring and M3TR Radio Suite's `assets/README.md`, whose pipeline this is).
 
 ## Credits
 
-The radio model comes from Sketchfab and must be credited wherever the mod is published.
+The radio models come from Sketchfab and must be credited wherever the mod is published.
 
 | Model | Original | Author | Licence |
 | --- | --- | --- | --- |
 | ER-315 | [ER-315 Military Radio (Game Ready)](https://sketchfab.com/3d-models/er-315-military-radio-game-ready-807a22ef39e44a80b434a69dc443f680) | Liam3D | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| TRC 532-4 | [Game-Ready Military Radio](https://sketchfab.com/3d-models/game-ready-military-radio-b605b158c78b4976862e7bbccdea27eb) | Maxitaxx | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-The battery model (`radio_battery.blend`) was made for this mod.
+The ER-315's battery model (`radio_battery.blend`) was made for this mod.
 
 ## Layout
 
 ```text
 assets/
   textures/   textures from the downloads, unchanged (glTF baseColor, metallicRoughness,
-              normal, emissive, specularf0), prefixed with the radio (er315_)
+              normal, emissive, specularf0), prefixed with the radio (er315_, trc532_)
   entities/   one .blend per entity; materials link ../textures relatively, nothing is packed
 ```
 
@@ -37,6 +38,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | --- | --- | --- | --- | --- |
 | `er315.blend` | ER-315 manpack, front panel facing +Y | 5 (+3 helpers) | 3,596 | 0.251 × 0.300 × 0.122 |
 | `radio_battery.blend` | stand-in battery box | 2 | small | 0.112 × 0.061 × 0.127 |
+| `trc532.blend` | TRC 532-4 handheld with whip and battery box | 9 | 10,400 | 0.095 × 0.056 × 0.644 |
 
 ### ER-315
 
@@ -52,6 +54,20 @@ Imported through MCP for Blender's Sketchfab integration (glTF), turned so the f
 The helpers are only used by the `gui` step and have a `UVMap` layer: joined with the body without one, they would break the body's UVs.
 
 `radio_battery.blend` is a plain beveled box (materials `er315_battery` and `er315_battery_contacts`, plain colours) for the battery item: the download has no battery.
+
+### TRC 532-4
+
+Imported through MCP for Blender's Sketchfab integration (glTF), turned so the front faces +Y and scaled to the real radio's width (95 mm). One material, `trc532` (baseColor, metallicRoughness, normal, 4096²). The download is one mesh; its loose parts were sorted into objects.
+
+| Part | What it is |
+| --- | --- |
+| `body` | both housing halves, speaker and microphone, PTT keys, belt clip, screws |
+| `knob_khz`, `knob_100khz`, `knob_mhz` | the frequency knobs on top with their screws, from left to right as seen with the front towards you |
+| `knob_volume`, `knob_power` | the knobs at the bottom of the front |
+| `audio_socket`, `antenna` | the connector and the whip with its socket, on top behind the knobs |
+| `battery` | battery box, made for this mod: the download has none, and its body is 41 mm shorter than the real radio with battery. A 41 mm slice of the housing turned upside down, with closed ends |
+
+The entity rests on the battery box, so the body starts at Z = 0.041. P3D only takes triangles and quads: a face with more corners makes the exporter leave out the whole LOD without an error.
 
 ## Docs pictures
 

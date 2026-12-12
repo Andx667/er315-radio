@@ -21,11 +21,20 @@
 // Mode switch, OFF / RX / PWR (onKnob "power"), and squelch knob, 0 / SQ / 150Hz (onKnob "squelch")
 #define IDC_POWER 203
 #define IDC_SQUELCH 206
+// Frequency knobs of a radio without channels (onKnob "mhz", "khz100", "khz"), and its audio
+// socket, which switches between headset and loudspeaker (onKnob "audio")
+#define IDC_MHZ 207
+#define IDC_KHZ100 208
+#define IDC_KHZ 209
+#define IDC_AUDIO 210
 // Knob pictures, drawn under the knob buttons above
 #define IDC_CHANNEL_PICTURE 301
 #define IDC_VOLUME_PICTURE 302
 #define IDC_POWER_PICTURE 303
 #define IDC_SQUELCH_PICTURE 306
+#define IDC_MHZ_PICTURE 307
+#define IDC_KHZ100_PICTURE 308
+#define IDC_KHZ_PICTURE 309
 // Invisible button over the keypad that finds the clicked key (er315_keys[] of the dialog), and
 // the shade that briefly darkens a pressed key
 #define IDC_KEYS 204

@@ -26,12 +26,13 @@ import build_models as bm  # noqa: E402
 
 IMG = os.path.join(bm.ROOT, "img")
 FONT = r"C:\Windows\Fonts\bahnschrift.ttf"
-TITLE, SUBTITLE = "ER-315 RADIO", "French VHF manpack and vehicle rack for ACRE2"
+TITLE, SUBTITLE = "ER-315 RADIO", "French VHF manpack, vehicle rack and squad radio for ACRE2"
 
 # Scene items -> parts, taken from the model specs
 ITEMS = {
     "radio": bm.MODELS["radio"]["parts"],
     "radio_battery": bm.MODELS["radio_battery"]["parts"],
+    "trc532": bm.MODELS["trc532"]["parts"],
 }
 
 

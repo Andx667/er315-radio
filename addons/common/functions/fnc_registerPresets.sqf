@@ -3,7 +3,8 @@
  * Author: Andx
  * Registers the four ACRE2 presets of a radio: the channel plan (7 VHF FM channels per
  * preset, see script_component.hpp), each preset on separate frequencies so modules can give
- * each side its own preset.
+ * each side its own preset. A radio without channels (er315_presetFrequencies[]) gets one channel
+ * per preset, on that frequency.
  *
  * Arguments:
  * 0: Radio class <STRING>
@@ -20,12 +21,14 @@
 
 params [["_radioClass", "", [""]], ["_power", 0, [0]]];
 
+private _presetFrequencies = getArray (configFile >> "CfgAcreComponents" >> _radioClass >> "er315_presetFrequencies");
+
 {
     private _presetIndex = _forEachIndex;
     private _channels = [];
-    for "_i" from 0 to (CHANNEL_COUNT - 1) do {
+    for "_i" from 0 to ([CHANNEL_COUNT - 1, 0] select (_presetFrequencies isNotEqualTo [])) do {
         private _channel = call acre_main_fnc_fastHashCreate;
-        private _frequency = PRESET_BASE_FREQUENCY + _presetIndex * PRESET_SPACING + _i * CHANNEL_SPACING;
+        private _frequency = _presetFrequencies param [_presetIndex, PRESET_BASE_FREQUENCY + _presetIndex * PRESET_SPACING + _i * CHANNEL_SPACING];
         {
             _channel setVariable _x;
         } forEach [

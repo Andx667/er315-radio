@@ -27,6 +27,11 @@ if (_index != -1) exitWith {
     _channelData getVariable (["label", "name", "description"] select _index)
 };
 
+// A radio without channels goes by its frequency
+if (getArray (([_radioId] call FUNC(getRadioConfig)) >> "er315_presetFrequencies") isNotEqualTo []) exitWith {
+    format ["%1 MHz", (_channelData getVariable ["frequencyRX", 0]) toFixed 3]
+};
+
 private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEvent;
 // Channels are numbered 0-6 like the channel knob
 format [LLSTRING(ChannelDescription), _channel]

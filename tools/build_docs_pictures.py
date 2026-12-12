@@ -36,12 +36,17 @@ LCD = (48, 51, 92)
 VARIANTS = {"": ((26, 117, 168), (20, 20, 20)), "_dark": ((88, 182, 228), (215, 218, 205))}
 # Window picture scale, label column width, line width
 SCALE, COLUMN, LINE = 0.6, 330, 2
+# Knobs at their default position (channel 0, volume 0.8, PWR, squelch 0)
+KNOBS = {"channel": "channel_0", "volume": "volume_4", "power": "power_2", "squelch": "squelch_0"}
 
 # Labels: side ("left"/"right"), the y of its line (fraction of the window picture; outside the
 # radio for a label above or below it), heading, text, and what the line points at: a region
 # of gui_layout.hpp, "key:<name>" or [x, y] (fractions of the window picture), optionally with an
 # offset [dx, dy] in fractions. The line runs from the label to the target's x, then straight to
 # it; give labels on one side x turns that don't cross.
+# Optional: "scale" instead of SCALE, "knobs" instead of KNOBS, and for a window of several pictures
+# "size", the window in pixels, and "pictures": picture name, layout file, macro prefix and where it
+# lies in the window (x, y, width, height).
 RADIOS = {
     "radio": {
         "addon": "radio",
@@ -62,6 +67,27 @@ RADIOS = {
             ["left", 1.15, "→", "Next menu page", "key:next"],
             ["left", 1.24, "ENTR", "Confirm input", "key:entr"],
             ["left", 1.33, "F: Mode switch", "0 (off), RX (receive only), PWR", "power"],
+        ],
+    },
+    "trc532": {
+        "addon": "trc532",
+        "out": "trc532",
+        "scale": 0.4,
+        # Like RscRadioDialog.hpp places them
+        "size": (3072, 2048),
+        "pictures": [("trc532", "gui_layout.hpp", "GUI", (0, 0, 1024, 2048)),
+                     ("trc532_top", "gui_layout_top.hpp", "GUI_TOP", (1024, 0, 2048, 1024))],
+        # 44.300 MHz
+        "knobs": {"antenna_overlay": "antenna_overlay_0", "battery": "battery_0", "volume": "volume_4", "power": "power_2",
+                  "khz": "khz_0", "khz100": "khz100_3", "mhz": "mhz_3"},
+        "labels": [
+            ["left", 0.645, "Volume", "Left click up, right click down", "volume"],
+            ["left", 0.8, "Power switch", "Off, low power, high power", "power"],
+            ["left", "battery", "Battery", "Click: take out, or put in\nyour fullest spare", "battery"],
+            ["right", "audio", "Audio socket", "Click: headset or loudspeaker", "audio"],
+            ["right", 0.56, "Right knob", "41 to 50 MHz", "mhz"],
+            ["right", 0.66, "Middle knob", "100 kHz steps, 0 to 9", "khz100"],
+            ["right", 0.76, "Left knob", "00, 25, 50, 75 kHz", "khz"],
         ],
     },
 }
@@ -160,16 +186,22 @@ def draw_lcd(canvas, font, dialog, display, values):
 def window_picture(name, spec, font, tmp):
     addon = os.path.join(bm.ROOT, "addons", spec["addon"])
     ui = os.path.join(addon, "data", "ui")
-    regions, keys = macros(os.path.join(addon, "gui_layout.hpp"))
-    region = {r[4:-2].lower() for r in regions if r.startswith("GUI_") and r.endswith("_X")}
-    region = {r: [regions[f"GUI_{r.upper()}_{a}"] for a in "XYWH"] for r in region}
-    picture = to_png(os.path.join(ui, f"er315_{name}_gui_ca.paa"), os.path.join(tmp, "gui.png"))
-    size = picture.size
-    # Knobs at their default position (channel 0, volume 0.8, PWR, squelch 0)
-    layers = [("channel", "channel_0"), ("volume", "volume_4"), ("power", "power_2"), ("squelch", "squelch_0")]
-    canvas = Image.new("RGBA", size, (0, 0, 0, 0))
-    canvas.alpha_composite(picture)
-    for key, frame in layers:
+    pictures, region = [], {}
+    for part, layout, prefix, box in spec.get("pictures", [(name, "gui_layout.hpp", "GUI", None)]):
+        picture = to_png(os.path.join(ui, f"er315_{part}_gui_ca.paa"), os.path.join(tmp, f"{part}.png"))
+        size = spec.get("size", picture.size)
+        bx, by, bw, bh = box or (0, 0, *size)
+        pictures.append((picture.resize((bw, bh), Image.LANCZOS), (bx, by)))
+        regions, keys = macros(os.path.join(addon, layout))
+        for r in regions:
+            if r.endswith("_X"):
+                x, y, w, h = (regions[f"{r[:-1]}{a}"] for a in "XYWH")
+                region[r[len(prefix) + 1:-2].lower()] = [(bx + x * bw) / size[0], (by + y * bh) / size[1], w * bw / size[0], h * bh / size[1]]
+    # Room for a battery that reaches out of the bottom of the picture (cut off again)
+    canvas = Image.new("RGBA", (size[0], round(size[1] * 1.1)), (0, 0, 0, 0))
+    for picture, place in pictures:
+        canvas.alpha_composite(picture, place)
+    for key, frame in spec.get("knobs", KNOBS).items():
         path = os.path.join(ui, "knobs", f"{frame}_ca.paa")
         if key not in region or not os.path.isfile(path):
             continue
@@ -177,7 +209,8 @@ def window_picture(name, spec, font, tmp):
         layer = to_png(path, os.path.join(tmp, frame + ".png")).resize((round(w * size[0]), round(h * size[1])), Image.LANCZOS)
         canvas.alpha_composite(layer, (round(x * size[0]), round(y * size[1])))
     window = canvas.crop((0, 0) + size)
-    draw_lcd(window, font, os.path.join(addon, spec["dialog"]), region["display"], spec["values"])
+    if "dialog" in spec:
+        draw_lcd(window, font, os.path.join(addon, spec["dialog"]), region["display"], spec["values"])
     canvas = window
     if keys:
         kx, ky, kw, kh = region["keypad"]
@@ -195,6 +228,7 @@ def centre(region, target, offset=(0, 0)):
 
 def build(name):
     spec = RADIOS[name]
+    SCALE = spec.get("scale", globals()["SCALE"])  # noqa: N806
     with tempfile.TemporaryDirectory() as tmp:
         font = Lcd14(tmp)
         window, region = window_picture(name, spec, font, tmp)

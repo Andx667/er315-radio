@@ -58,6 +58,7 @@ PREP(startBoot);
 PREP(updateBattery);
 PREP(getRadioConfig);
 PREP(registerPresets);
+PREP(setFrequency);
 PREP(setReceiving);
 PREP(renderGui);
 PREP(onKnob);

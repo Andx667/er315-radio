@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="er315">
+    <Package name="trc532">
+        <Key ID="STR_er315_trc532_Battery_DescriptionShort">
+            <English>Battery for the TRC 532-4</English>
+            <German>Akku für das TRC 532-4</German>
+        </Key>
+        <Key ID="STR_er315_trc532_Battery_DisplayName">
+            <English>TRC 532-4 Battery</English>
+            <German>TRC-532-4-Akku</German>
+        </Key>
+        <Key ID="STR_er315_trc532_DescriptionShort">
+            <English>VHF squad radio</English>
+            <German>VHF-Gruppenfunkgerät</German>
+        </Key>
+        <Key ID="STR_er315_trc532_DisplayName">
+            <English>TRC 532-4</English>
+            <German>TRC 532-4</German>
+        </Key>
+    </Package>
+</Project>

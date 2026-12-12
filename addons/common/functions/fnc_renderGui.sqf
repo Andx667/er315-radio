@@ -29,9 +29,10 @@ private _bootStart = [_radioId, "getState", "bootStart"] call acre_sys_data_fnc_
 GVAR(bootScreen) = _on && {!isNil "_bootStart"} && {CBA_missionTime - _bootStart < BOOT_SCREEN_TIME};
 private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEvent;
 private _volume = [_radioId, "getState", "volume"] call acre_sys_data_fnc_dataEvent;
-// Mode switch position: 0 off, 1 RX, 2 PWR (see onKnob); radioOn, so an empty radio keeps its position
+// Mode switch position: 0 off, 1 RX or low power, 2 PWR (see onKnob); radioOn, so an empty radio keeps its position
 private _rxOnly = [_radioId, "getState", "rxOnly"] call acre_sys_data_fnc_dataEvent;
-private _mode = [0, [2, 1] select (!isNil "_rxOnly" && {_rxOnly})] select (([_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent) > 0);
+private _switchPower = [_radioId, "getState", "switchPower"] call acre_sys_data_fnc_dataEvent;
+private _mode = [0, [2, 1] select ((!isNil "_rxOnly" && {_rxOnly}) || {!isNil "_switchPower" && {_switchPower > 0}})] select (([_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent) > 0);
 private _squelch = [_radioId, "getState", "squelchKnob"] call acre_sys_data_fnc_dataEvent;
 if (isNil "_squelch") then {_squelch = 0};
 
@@ -87,6 +88,9 @@ if (_on && {!GVAR(bootScreen)}) then {
 (_display displayCtrl IDC_CHANNEL) ctrlSetTooltip format ["%1: %2", localize "STR_ACRE_sys_radio_ui_CurrentChannel", _channel];
 (_display displayCtrl IDC_VOLUME) ctrlSetTooltip format ["%1: %2%3", localize "STR_ACRE_sys_radio_ui_CurrentVolume", round (_volume * 100), "%"];
 // Knob pictures, one per position (tools/build_models.py gui step)
+private _frequency = ([_radioId, "getCurrentChannelData"] call acre_sys_data_fnc_dataEvent) getVariable ["frequencyRX", 0];
+// Frequency knobs (radios without channels): the frequency in 25 kHz steps, see onKnob
+private _steps = round (_frequency * FREQUENCY_STEPS);
 private _knobImages = getText (GVAR(currentGuiConfig) >> "er315_knobImages");
 if (_knobImages != "") then {
     {
@@ -96,7 +100,10 @@ if (_knobImages != "") then {
         [IDC_CHANNEL_PICTURE, "channel", _channel],
         [IDC_VOLUME_PICTURE, "volume", round (_volume / VOLUME_STEP)],
         [IDC_POWER_PICTURE, "power", _mode],
-        [IDC_SQUELCH_PICTURE, "squelch", _squelch]
+        [IDC_SQUELCH_PICTURE, "squelch", _squelch],
+        [IDC_MHZ_PICTURE, "mhz", floor (_steps / FREQUENCY_STEPS) - getNumber (GVAR(currentGuiConfig) >> "er315_frequencyMin")],
+        [IDC_KHZ100_PICTURE, "khz100", floor ((_steps mod FREQUENCY_STEPS) / 4)],
+        [IDC_KHZ_PICTURE, "khz", _steps mod 4]
     ];
 };
 // Battery picture (radios whose battery shows, from M3TR): shown while a battery is in; changeBattery runs it while animating.
@@ -120,5 +127,14 @@ if (!isNull _batteryButton) then {
         default {format [LLSTRING(InsertBattery), selectMax _counts, "%"]};
     });
 };
-(_display displayCtrl IDC_POWER) ctrlSetTooltip format ["%1: %2", LLSTRING(Power), [LLSTRING(Off), LLSTRING(ReceiveOnly), LLSTRING(On)] select _mode];
+private _modes = [
+    [LLSTRING(Off), LLSTRING(ReceiveOnly), LLSTRING(On)],
+    [LLSTRING(Off), LLSTRING(LowPower), LLSTRING(HighPower)]
+] select (getNumber (GVAR(currentGuiConfig) >> "er315_lowTransmitPower") > 0);
+(_display displayCtrl IDC_POWER) ctrlSetTooltip format ["%1: %2", LLSTRING(Power), _modes select _mode];
+{
+    (_display displayCtrl _x) ctrlSetTooltip format ["%1 MHz", _frequency toFixed 3];
+} forEach [IDC_MHZ, IDC_KHZ100, IDC_KHZ];
+private _speaker = [_radioId, "getState", "speaker"] call acre_sys_data_fnc_dataEvent;
+(_display displayCtrl IDC_AUDIO) ctrlSetTooltip ([LLSTRING(Headset), LLSTRING(Loudspeaker)] select (!isNil "_speaker" && {_speaker}));
 (_display displayCtrl IDC_SQUELCH) ctrlSetTooltip format ["%1: %2", LLSTRING(Squelch), [LLSTRING(Off), LLSTRING(On), LLSTRING(SquelchTone)] select _squelch];

@@ -16,6 +16,8 @@
 #define MIN_FREQUENCY 30
 #define MAX_FREQUENCY 87.975
 #define SQUELCH_TONE 150
+// Frequency knobs (onKnob) work in steps of 25 kHz: 40 to the MHz
+#define FREQUENCY_STEPS 40
 // Characters of a channel name the radio's display shows (CHAN page); ACRE2's hints show it all
 #define CHANNEL_NAME_LENGTH 6
 

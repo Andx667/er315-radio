@@ -42,6 +42,7 @@ TEXTURE_SETS = {
     "er315_radio": ("radio", "er315"),
     "er315_radio_battery": ("radio", "#(argb,8,8,3)color(0.1,0.11,0.07,1,CO)"),
     "er315_radio_contacts": ("radio", "#(argb,8,8,3)color(0.6,0.5,0.25,1,CO)"),
+    "er315_trc532": ("trc532", "trc532"),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -82,6 +83,7 @@ PLAIN_SMDI = "#(argb,8,8,3)color(1,0.15,0.4,1,SMDI)"
 # background colour, for baked readings the closing can't remove (see blank_display).
 # buttons: other clickable parts, region name -> source object name prefixes. They stay in the
 # picture; gui_layout.hpp gets their region (e.g. the M3TR's battery quick change button).
+# display: False for a radio without a display: nothing is blanked, no display region.
 # gui_only: the entry only builds a radio window (no textures, model or icon). Each knob
 # is its source objects (name prefixes) and one angle per position, in degrees about the
 # knob's vertical axis, anticlockwise seen from above, relative to the modelled position. The
@@ -106,6 +108,12 @@ PLAIN_SMDI = "#(argb,8,8,3)color(1,0.15,0.4,1,SMDI)"
 # seen from the front, relative to the modelled position.
 ER315_OBJECTS = ["body", "knob_"]
 ER315_GUI_OBJECTS = [*ER315_OBJECTS, "keypad", "display", "power_socket"]
+
+# TRC 532-4: one mesh in the download, split in assets/entities/trc532.blend (see assets/README.md).
+# Its controls are on two sides, so its window has two pictures: the front, and the top with the
+# three frequency knobs, turned to face the front (trc532_top). Knob angles are measured from the
+# markings in straight renders, like the ER-315's.
+TRC532_HOUSING = ["body", "knob_", "audio_socket", "antenna"]
 
 MODELS = {
     "radio": {
@@ -152,6 +160,79 @@ MODELS = {
         "parts": [["radio_battery", [0, 0, 0], [90, 0, 0]]],
         "recenter": True,
         "icon_view": [0.3, 0.4, 1],
+    },
+    "trc532": {
+        "component": "trc532",
+        "materials": {"trc532": "er315_trc532"},
+        # 1.4 kg and an estimate for the battery
+        "mass": 1.9,
+        "parts": [["trc532", [0, 0, 0], 0]],
+        "cylinders": ["antenna"],
+        # The source has 10.3k faces
+        "lods": [[1, 0.6], [2, 0.3], [4, 0.12], [8, 0.06]],
+        "cylinder_ratio": 0.12,
+        "hull": [[[-0.0475, -0.0301, 0.0], [0.0475, 0.0257, 0.2655]]],
+        "antenna": [[-0.0253, -0.0239, 0.2404], [-0.0029, -0.0015, 0.6442]],
+        "icon_view": [-0.5, 1, 0.5],
+        "gui": {
+            "parts": [["trc532", [0, 0, 0], 0]],
+            "view": [0, 1, 0],
+            "light": [0.2, 1, 0.6],
+            "size": [512, 1024],
+            "knob_axis": [0, 1, 0],
+            "knobs": {
+                # Along the lower volume scale (empty square), getting louder clockwise. Modelled in
+                # its middle.
+                "volume": {"objects": ["knob_volume"], "angles": [18, 9, 0, -9, -18, -27]},
+                # Off (circle), low (small flash) and high power (big flash). Modelled at off.
+                "power": {"objects": ["knob_power"], "angles": [0, -31, -60]},
+                # Slides off downwards when it is swapped
+                "battery": {"objects": ["battery"], "hidden": True, "offsets": [[0, 0, -0.03 * i / 11] for i in range(12)],
+                            "frame_size": [512, 256]},
+                # The whip as an overlay that runs out of the top of the window, so it doesn't make
+                # the radio small in it
+                "antenna_overlay": {"objects": ["antenna"], "offsets": [[0, 0, 0]], "hidden": True,
+                                    "frame": False, "clip": True},
+            },
+            "display": False,
+        },
+    },
+    # The top with the front towards the player, as they see it looking down at the radio
+    "trc532_top": {
+        "component": "trc532",
+        "gui_only": True,
+        "gui": {
+            "parts": [["trc532", [0, 0, 0], [-90, 0, 0], TRC532_HOUSING]],
+            "view": [0, 1, 0],
+            # From the radio's front, so the whip's shadow doesn't fall on the knobs
+            "light": [0.2, 1, -0.6],
+            "size": [2048, 1024],
+            "layout": "gui_layout_top.hpp",
+            "prefix": "GUI_TOP",
+            "knob_axis": [0, 1, 0],
+            # The figure at the white mark behind each knob counts. Modelled at 44.300 MHz.
+            "knobs": {
+                # 00, 25, 50, 75 kHz
+                "khz": {"objects": ["knob_khz"], "angles": [6, -26, -52, -82], "frame_size": [256, 256]},
+                # 0-9, 100 kHz steps
+                "khz100": {"objects": ["knob_100khz"], "angles": [93, 64, 32, -2, -33, -61, -92, -122, -151, -182],
+                           "frame_size": [256, 256]},
+                # 41-50 MHz
+                "mhz": {"objects": ["knob_mhz"], "angles": [-86, -56, -26, 4, 34, 67, 92, 125, 155, 184],
+                        "frame_size": [256, 256]},
+            },
+            "buttons": {"audio": ["audio_socket"]},
+            "display": False,
+        },
+    },
+    # The battery box under the radio, made for this mod: the download has none
+    "trc532_battery": {
+        "component": "trc532",
+        "materials": {"trc532": "er315_trc532"},
+        "mass": 0.5,
+        "parts": [["trc532", [0, 0, 0], 0, ["battery"]]],
+        "recenter": True,
+        "icon_view": [-0.5, 1, 0.6],
     },
 }
 
@@ -352,12 +433,13 @@ def run_gui(name, spec, data, tmp):
     with open(os.path.join(tmp, f"{name}_gui_shifts.json")) as f:
         shifts = json.load(f)
     image = Image.open(job["gui"]).convert("RGBA")
-    # A "display" button region (the display object) wins over the search for the lit LCD
-    if "display" not in regions:
-        regions["display"] = find_display(image)
-    if gui.get("display_fill"):
-        regions["display"] = lcd_window(image, regions["display"])
-    blank_display(image, regions["display"], gui.get("display_fill", False))
+    if gui.get("display", True):
+        # A "display" button region (the display object) wins over the search for the lit LCD
+        if "display" not in regions:
+            regions["display"] = find_display(image)
+        if gui.get("display_fill"):
+            regions["display"] = lcd_window(image, regions["display"])
+        blank_display(image, regions["display"], gui.get("display_fill", False))
     image.save(job["gui"])
     ui = os.path.join(data, "ui")
     os.makedirs(ui, exist_ok=True)
