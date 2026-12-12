@@ -3,11 +3,11 @@
 Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs inside large modsets next to other mods and must load cleanly beside them; other mods and missions should be able to build on it.
 
 - **Prefix**: `er315` (globals `er315_<component>_*`, classnames `er315_*`)
-- **ACRE2 classnames** start with `ACRE_ER315` (`ACRE_ER315`, the rack `ACRE_ER315_RACK`): ACRE2 only recognises inventory radios whose classname starts with `ACRE`. Everything else keeps `er315_`.
+- **ACRE2 classnames** start with `ACRE_ER315` (`ACRE_ER315`, the rack `ACRE_ER315_RACK`, `ACRE_ER315_TRC532`): ACRE2 only recognises inventory radios whose classname starts with `ACRE`. Everything else keeps `er315_`.
 - **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/er315-radio/>); real-radio specs in `docs/research.md`, open work in GitHub issues
 - **Hard dependencies**: CBA_A3, ACRE2
-- **Scope**: the ER-315 (French military VHF radio, played as a manpack with PR4G-like values) and its vehicle rack on ACRE2, with M3TR Radio Suite's feature set (radio window, menus, receive-only mode, racks, batteries) adapted to what the real radio can do. No frequency hopping or encryption. Values follow the real radio (`docs/research.md`) unless a gameplay reason is written down there.
-- **Assets**: "ER-315 Military Radio (Game Ready)" by Liam3D on Sketchfab, CC BY 4.0, credited wherever the mod is published (see `assets/README.md`). The battery model is our own. Promo images: `tools/promo/build_promo.py`.
+- **Scope**: the ER-315 (French military VHF radio, played as a manpack with PR4G-like values) and its vehicle rack on ACRE2, with M3TR Radio Suite's feature set (radio window, menus, receive-only mode, racks, batteries) adapted to what the real radio can do; and the TRC 532-4, a French VHF handheld tuned with knobs, without display or channels. No frequency hopping or encryption. Values follow the real radio (`docs/research.md`) unless a gameplay reason is written down there.
+- **Assets**: "ER-315 Military Radio (Game Ready)" by Liam3D and "Game-Ready Military Radio" (the TRC 532-4) by Maxitaxx on Sketchfab, both CC BY 4.0, credited wherever the mod is published (see `assets/README.md`). The battery models are our own. Promo images: `tools/promo/build_promo.py`.
 - **Origin**: infrastructure, model pipeline and `addons/common` copied from Civilian Radio Suite (itself from Russian Radio Suite and M3TR Radio Suite's `m3trs_common`), with M3TR's racks and receive-only mode brought back. The mods don't depend on each other.
 
 ## Guiding principles

@@ -21,7 +21,7 @@
 
 __Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2). [ACE3](https://github.com/acemod/ACE3) is optional: it adds swapping batteries through the interaction menu (ACRE2's vehicle rack interaction needs it too).
 
-__ER-315 Radio__ (ER315) adds the ER-315, a French military VHF radio, to ACRE2 as a manpack, with a radio window and menus like M3TR Radio Suite's and a vehicle rack.
+__ER-315 Radio__ (ER315) adds two French military VHF radios to ACRE2: the ER-315 as a manpack, with a radio window and menus like M3TR Radio Suite's and a vehicle rack, and the TRC 532-4 handheld.
 
 The project is entirely __open-source__ and any contributions are welcome.
 
@@ -36,6 +36,7 @@ Discord: <https://discord.gg/ag4v6kxYAa>
 - Mode switch with receive-only, and a squelch knob whose 150 Hz position keeps a net to itself
 - Radio menus: channel select, frequency per channel, headset or loudspeaker, battery and link status
 - Vehicle rack: 50 W through the vehicle antenna, on vehicle power, charging the radio's battery. Added to vehicles by their config or the mission
+- The TRC 532-4 as an ACRE2 handheld, 41-50.975 MHz with 0.5 or 1.5 W, tuned with the three frequency knobs on its top like the real radio
 - Optional batteries that drain while the radio is on, swapped in the radio window or with ACE3
 - Inventory items and a placeable item for Eden and Zeus
 
@@ -48,8 +49,9 @@ For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRI
 ## Credits
 
 - ER-315: [ER-315 Military Radio (Game Ready)](https://sketchfab.com/3d-models/er-315-military-radio-game-ready-807a22ef39e44a80b434a69dc443f680) by Liam3D, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); modified: scaled, split into parts, knobs separated
+- TRC 532-4: [Game-Ready Military Radio](https://sketchfab.com/3d-models/game-ready-military-radio-b605b158c78b4976862e7bbccdea27eb) by Maxitaxx, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); modified: scaled, split into parts, knobs separated, a battery box made from part of the housing added
 - The radio code is based on [M3TR Radio Suite](https://github.com/Andx667/m3tr-radio-suite), the model pipeline on [Russian Radio Suite](https://github.com/Andx667/russian-radio-suite), by way of [Civilian Radio Suite](https://github.com/Andx667/civilian-radio-suite)
 
 ## License
 
-ER-315 Radio is licensed under the [GNU General Public License v3.0](./LICENSE), like ACRE2. The model and textures are based on an asset licensed CC BY 4.0, see [Credits](#credits).
+ER-315 Radio is licensed under the [GNU General Public License v3.0](./LICENSE), like ACRE2. The models and textures are based on assets licensed CC BY 4.0, see [Credits](#credits).

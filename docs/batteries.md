@@ -8,6 +8,7 @@ Each radio comes with a full battery. With batteries enabled, the battery drains
 | Battery | Classname | Fits | Battery life (default) |
 |---|---|---|---|
 | ER-315 Battery | `er315_radio_battery` | ER-315 | 10 hours |
+| TRC 532-4 Battery | `er315_trc532_battery` | TRC 532-4 | 10 hours |
 
 ## Settings
 
@@ -17,9 +18,10 @@ Each radio comes with a full battery. With batteries enabled, the battery drains
 |---|---|---|
 | Batteries | off | Turns batteries on. Changing it needs a mission restart. |
 | ER-315 battery life (hours) | 10 | How long a full battery lasts in a radio that is switched on and only receiving. |
+| TRC 532-4 battery life (hours) | 10 | The same for the TRC 532-4. |
 | Charge time in a vehicle rack (hours) | 2 | How long a [vehicle rack](er315.md#vehicle-rack) takes to charge an empty battery. 0: racks don't charge. |
 
-The default is an estimate, see [Research](research.md). Most missions are shorter: lower the battery life to make batteries matter.
+The defaults are estimates, see [Research](research.md). Most missions are shorter: lower the battery life to make batteries matter.
 
 !!! note "Accelerated time of day"
     Battery life counts mission time, not the time of day. If the mission speeds up the day (`setTimeMultiplier`, e.g. the server's time acceleration), a battery still lasts the set hours of real time. With ×10 acceleration, a 10-hour battery lasts 100 in-game hours. To get a battery life in in-game hours, divide by the multiplier: 1 hour for 10 in-game hours at ×10. `skipTime` doesn't drain batteries either.
@@ -31,15 +33,17 @@ The default is an estimate, see [Research](research.md). Most missions are short
 - A radio that is switched off doesn't drain.
 - A radio in a vehicle rack runs on vehicle power: it doesn't drain, and the rack charges its battery, switched on or off.
 
-The charge shows on the BAT menu page (EXT in a vehicle rack). When a battery runs empty, the radio switches off and you get a notification. It stays off until it gets a battery with charge left.
+The ER-315 shows the charge on its BAT menu page (EXT in a vehicle rack), the TRC 532-4 in the tooltip of its battery. When a battery runs empty, the radio switches off and you get a notification. It stays off until it gets a battery with charge left.
 
-A radio left switched on boots again after its battery is put in or swapped, or when it is mounted in a vehicle rack. It can send and receive after 3 seconds; the start screen lasts about 8 seconds.
+A radio left switched on boots again after its battery is put in or swapped, or when it is mounted in a vehicle rack. The ER-315 can send and receive after 3 seconds; its start screen lasts about 8 seconds. The TRC 532-4 works straight away.
 
 ## Swapping
 
 ### In the radio window
 
-The battery box is under the radio, so the window doesn't show it. Click the 24 V socket K, lower right on the panel, to put in the fullest battery you carry; a battery already in the radio goes back to your inventory. This also works while the radio is off with an empty battery. The tooltip shows what a click does.
+**ER-315:** the battery box is under the radio, so the window doesn't show it. Click the 24 V socket K, lower right on the panel, to put in the fullest battery you carry; a battery already in the radio goes back to your inventory. This also works while the radio is off with an empty battery. The tooltip shows what a click does.
+
+**TRC 532-4:** click the battery at the bottom of the radio to take it out, and click there again to put in the fullest battery you carry.
 
 ### With ACE3
 

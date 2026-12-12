@@ -79,5 +79,6 @@ markdown_extensions:
 nav:
   - Home: index.md
   - ER-315: er315.md
+  - TRC 532-4: trc532.md
   - Batteries: batteries.md
   - Research: research.md

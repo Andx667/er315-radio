@@ -4,7 +4,7 @@
  * Switches a radio on: it boots for BOOT_TIME seconds (on/off state RADIO_BOOTING, like ACRE2's
  * AN/PRC-152), during which ACRE2 neither transmits nor receives on it, then it is on. Its window
  * shows the boot screen until BOOT_SCREEN_TIME (renderGui). Run on one machine only: ACRE2 sends
- * the on/off state to the others.
+ * the on/off state to the others. A radio with er315_instantOn is on straight away.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -19,6 +19,10 @@
  */
 
 params [["_radioId", "", [""]]];
+
+if (getNumber (([_radioId] call FUNC(getRadioConfig)) >> "er315_instantOn") == 1) exitWith {
+    [_radioId, "setOnOffState", 1] call acre_sys_data_fnc_dataEvent;
+};
 
 [_radioId, "setOnOffState", RADIO_BOOTING] call acre_sys_data_fnc_dataEvent;
 private _bootStart = [_radioId, "getState", "bootStart"] call acre_sys_data_fnc_dataEvent;

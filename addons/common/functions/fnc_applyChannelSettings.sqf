@@ -31,6 +31,7 @@ if (isNil "_channel") exitWith {nil};
 private _frequency = ((_radioData getVariable ["frequencies", []]) select {_x select 0 == _index}) param [0, [0, 0]] select 1;
 private _tone = [0, SQUELCH_TONE] select ((_radioData getVariable ["squelchKnob", 0]) == 2);
 private _power = _radioData getVariable ["rackPower", 0];
+if (_power <= 0) then {_power = _radioData getVariable ["switchPower", 0]};
 if (_frequency <= 0 && {_tone == 0} && {_power <= 0}) exitWith {_channel};
 
 private _cache = [_radioId, "changedChannels"] call acre_sys_data_fnc_getScratchData;

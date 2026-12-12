@@ -11,6 +11,12 @@ class CfgAcreComponents {
     // inherits this and sets its name, receiver, connectors, default antenna and:
     //   er315_dialog            - its dialog class (see RscRadioDialog.hpp)
     //   er315_transmitPower     - transmit power in mW, for its presets
+    //   er315_lowTransmitPower  - transmit power in mW of its power switch's low position, which takes
+    //                             the place of RX (onKnob "power"); 0: the switch has RX
+    //   er315_presetFrequencies[] - for a radio without channels: the one frequency (MHz) it starts on
+    //                             in each of the four presets, instead of the channel plan
+    //   er315_frequencyMin, er315_frequencyMax - what its frequency knobs cover (MHz)
+    //   er315_instantOn         - 1 if it works as soon as it is switched on (no boot)
     //   er315_volumeIsPower     - 1 if turning the volume to zero switches the radio off
     //   er315_knobImages        - format string for its knob pictures, %1 knob, %2 position
     //   er315_battery           - its battery (CfgMagazines, round count = charge in percent)
@@ -21,6 +27,11 @@ class CfgAcreComponents {
         er315_isRadio = 1;
         er315_dialog = "";
         er315_transmitPower = 5000;
+        er315_lowTransmitPower = 0;
+        er315_presetFrequencies[] = {};
+        er315_frequencyMin = 0;
+        er315_frequencyMax = 0;
+        er315_instantOn = 0;
         er315_volumeIsPower = 0;
         er315_knobImages = "";
         er315_battery = "";
