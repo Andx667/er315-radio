@@ -35,6 +35,6 @@ private _boot = !_remote && {!isNil "_radioOn"} && {_radioOn > 0}
 // synced, so only the machine where the radio was mounted sets them.
 if (!_remote) then {
     [_radioId] call FUNC(updateBattery);
-    [_radioId, "setState", ["rackPower", _power]] call acre_sys_data_fnc_dataEvent;
+    [_radioId, "setStateCritical", ["rackPower", _power]] call acre_sys_data_fnc_dataEvent;
 };
 if (_boot) then {[_radioId] call FUNC(startBoot)};
