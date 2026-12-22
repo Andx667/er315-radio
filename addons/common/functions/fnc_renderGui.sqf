@@ -114,11 +114,11 @@ if (!isNull _batteryButton) then {
     if !(GVAR(batteryAnimating)) then {
         (_display displayCtrl IDC_BATTERY_PICTURE) ctrlShow (_charge >= 0);
     };
-    private _clickable = GVAR(batteries) && {_radioId in ([player] call FUNC(getCarriedRadios))};
+    private _clickable = GVAR(batteries) && {_radioId in ([acre_player] call FUNC(getCarriedRadios))};
     _batteryButton ctrlShow _clickable;
     if (!_clickable) exitWith {};
     private _battery = getText (([_radioId] call FUNC(getRadioConfig)) >> "er315_battery");
-    private _counts = ((magazinesAmmo player) select {(_x select 0) == _battery}) apply {_x select 1};
+    private _counts = ((magazinesAmmo acre_player) select {(_x select 0) == _battery}) apply {_x select 1};
     private _slot = getText (configFile >> getText (GVAR(currentGuiConfig) >> "er315_dialog") >> "er315_batteryButton") == "slot";
     _batteryButton ctrlSetTooltip (switch (true) do {
         case (_slot && {_charge >= 0}): {format [LLSTRING(RemoveBattery), floor (_charge * 100), "%"]};

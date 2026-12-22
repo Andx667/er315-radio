@@ -13,6 +13,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+### Fixed
+
+* Common - Fix batteries in multiplayer: other players hear a radio right after a battery swap or mounting instead of up to 5 s later, the battery button works under Zeus remote control, and a shared manpack's battery can no longer come back after its holder took it out by Andx
+
 ## [1.1.0] - 2026-12-12
 
 ### Added
