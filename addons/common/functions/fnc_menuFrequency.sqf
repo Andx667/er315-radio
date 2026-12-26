@@ -45,7 +45,7 @@ if (_event == "key") exitWith {
             };
             private _frequency = parseNumber GVAR(menuInput) / 1000;
             GVAR(menuInput) = "";
-            if (_frequency < MIN_FREQUENCY || {_frequency > MAX_FREQUENCY}) exitWith {
+            if (_frequency < MIN_FREQUENCY || _frequency > MAX_FREQUENCY) exitWith {
                 GVAR(menuMessage) = "ERR BAND";
                 true
             };

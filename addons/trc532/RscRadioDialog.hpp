@@ -115,7 +115,7 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             y = QUOTE(FRONT_Y + GUI_BATTERY_VISIBLE_Y * FRONT_H);
             w = QUOTE(GUI_BATTERY_VISIBLE_W * FRONT_W);
             h = QUOTE(GUI_BATTERY_VISIBLE_H * FRONT_H);
-            onMouseButtonUp = QUOTE(_this call EFUNC(common,onBattery));
+            onMouseButtonUp = QUOTE(call EFUNC(common,onBattery));
         };
         // Volume
         class VolumeKnob: EGVAR(common,Knob) {

@@ -32,7 +32,7 @@ private _dialog = configFile >> getText (GVAR(currentGuiConfig) >> "er315_dialog
 private _keys = getArray (_dialog >> "er315_keys");
 private _index = _keys findIf {
     _x params ["", "_x0", "_y0", "_w", "_h"];
-    _pointX >= _x0 && {_pointX <= _x0 + _w} && {_pointY >= _y0} && {_pointY <= _y0 + _h}
+    _pointX >= _x0 && {_pointX <= _x0 + _w} && _pointY >= _y0 && {_pointY <= _y0 + _h}
 };
 if (_index == -1) exitWith {};
 (_keys select _index) params ["_key", "_x0", "_y0", "_w", "_h"];
