@@ -23,7 +23,7 @@
 params [["_action", "", [""]], ["_digit", "", [""]]];
 
 GVAR(menuMessage) = "";
-if (_action != "" && {_digit != ""} && {GVAR(menuInput) == ""}) then {_digit = ""};
+if (_action != "" && _digit != "" && GVAR(menuInput) == "") then {_digit = ""};
 if (["key", _action, _digit] call (GVAR(menuPages) get GVAR(menuPage))) exitWith {};
 
 private _order = GVAR(menuOrder);
